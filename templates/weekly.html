@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Weekly Passes</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body class="dark-theme">
+  <header>
+    <div class="header-container">
+      <h1 class="header-title">
+        <a href="{{ url_for('home') }}">Ngan Official Store</a>
+      </h1>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" />
+      <label for="nav-toggle" class="hamburger">&#9776;</label>
+
+      <nav class="navbar">
+        <ul class="nav-links">
+          <li><a href="{{ url_for('home') }}">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="{{ url_for('login') }}">Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <div class="pack-container">
+    <h3 class="section-title">MEMBERSHIP & PASSES</h3>
+
+    <div class="grid-layout">
+      {% for pack in packs %}
+      <div class="pack-card">
+        <div class="card-info">
+          <h4>{{ pack.name }}</h4>
+          <span style="font-size: 0.7rem;">{{ pack.desc }}</span>
+        </div>
+        <div class="card-visuals">
+          <img src="{{ url_for('static', filename=pack.image) }}" alt="Pass">
+          <p class="price">₹{{ pack.price }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+</body>
+</html>

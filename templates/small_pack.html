@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Small Packs</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body class="dark-theme">
+  <header>
+    <div class="header-container">
+      <h1 class="header-title">
+        <a href="{{ url_for('home') }}">Ngan Official Store</a>
+      </h1>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" />
+      <label for="nav-toggle" class="hamburger">&#9776;</label>
+
+      <nav class="navbar">
+        <ul class="nav-links">
+          <li><a href="{{ url_for('home') }}">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="{{ url_for('login') }}">Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="pack-container">
+
+    <div class="section-bpx">
+      <h3 class="section-title">ENTER IDs</h3>
+      <div class="id-inputs">
+        <input type="text" placeholder="User ID" class="dark-input" />
+        <input type="text" placeholder="Server ID" class="dark-input"/>
+      </div>
+      <button class="submit-btn">Verify Username</button>
+    </div>
+    <h3 class="section-title">SELECT PACKS</h3>
+    <div class="grid-layout">
+      {% for pack in packs %}
+      <div class="pack-card">
+        <div class="card-info">
+          <h4>{{ pack.diamonds }} diamonds</h4>
+          <span>({{ pack.bonus }})</span>
+        </div>
+        <div class="card-visuals">
+          <img src="{{ url_for('static', filename=pack.image) }}" alt="Diamonds">
+          <p class="price">₹{{ pack.price }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+</body>
+</html>

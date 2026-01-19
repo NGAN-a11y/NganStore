@@ -1,0 +1,17 @@
+/Ngan_Store_Project
+    app.py
+    /templates
+        index.html
+        login.html
+        registration.html
+        large_pack.html
+        weekly_pass.html (You can create this later)
+    /static
+        style.css
+        script.js
+        /img
+            Image 10.jpg
+            Image 11.jpg
+            Image 12.jpg
+            Image 13.jpg
+            Image 14.jpg
