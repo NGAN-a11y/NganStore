@@ -35,7 +35,7 @@ weekly_pass_data = [
     {"name": "Weekly Pass (5x)", "desc": "35 Days Rewards", "price": 675, "image": "img/Image 11.jpg"},
 
     # Special Pass
-    {"name": "Twilight Pass", "desc": "Exclusive Permanent Skin", "price": 750, "image": "img/Image 13.jpg"},
+    {"name": "Twilight Pass", "desc": "Exclusive Permanent Skin", "price": 750, "image": "img/Image 2.jpg"},
 ]
 # --- ROUTES ---
 
